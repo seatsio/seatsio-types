@@ -541,7 +541,7 @@ const chartDesignerConfigReadOnlyMode: Required<ChartDesignerConfigOptions> = {
     chartKey: 'myChartKey',
     language: 'en',
     features: {
-        disabled: ['areas', 'backgroundImage'],
+        disabled: ['areas', 'backgroundImage', 'sectionZones'],
         readOnly: ['categoryKeys', 'categoryList', 'chartName']
     },
     mode: 'readOnly',
@@ -626,6 +626,7 @@ seatingChart.doSelectObjects(['A1', { label: 'someLabel', ticketType: 'aTicketTy
 seatingChart.trySelectObjects(['A1', { label: 'someLabel', ticketType: 'aTicketType', amount: 2 }, { label: 'anotherLabel', amount: 2 }])
 seatingChart.deselectObjects(['A1', { label: 'someLabel', ticketType: 'aTicketType', amount: 2 }])
 seatingChart.changeConfig({ partySize: 3 })
+seatingChart.zoomToZone('myZone').then(() => {})
 
 seatingChart.listSelectedObjects().then(objects => {
     objects.forEach(obj => {
@@ -653,6 +654,7 @@ seatingChart.listSelectedObjects().then(objects => {
 })
 
 // Event Manager tests
+eventManager.zoomToZone('myZone').then(() => {})
 eventManager.listOrderChanges().then(objects => {
     objects.forEach(orderChange => {
         console.log(orderChange.type, orderChange.object, orderChange.ticketType)

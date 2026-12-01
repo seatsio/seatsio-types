@@ -685,6 +685,7 @@ export interface ChartDesignerFeatures {
     publishing?: boolean
     referenceChart?: boolean
     rows?: boolean
+    sectionZones?: boolean
     sections?: boolean
     shapes?: boolean
     tables?: boolean
@@ -1683,6 +1684,7 @@ export interface SeatingChart {
     zoomToFilteredCategories: () => Promise<void>
     zoomToSection: (label: string) => Section[],
     zoomToObjects: (labels: string[]) => Promise<void>
+    zoomToZone: (zoneKey: string) => Promise<void>
     zoomToSelectedObjects: () => Promise<void>
 }
 
@@ -1706,6 +1708,7 @@ export interface EventManager extends Pick<SeatingChart,
     | 'clearSpotlightObjects'
     | 'zoomToObjects'
     | 'zoomToSection'
+    | 'zoomToZone'
     | 'zoomToSelectedObjects'
     | 'pulse'
     | 'unpulse'
