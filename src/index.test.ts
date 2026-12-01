@@ -541,7 +541,7 @@ const chartDesignerConfigReadOnlyMode: Required<ChartDesignerConfigOptions> = {
     chartKey: 'myChartKey',
     language: 'en',
     features: {
-        disabled: ['areas', 'backgroundImage'],
+        disabled: ['areas', 'backgroundImage', 'sectionZones'],
         readOnly: ['categoryKeys', 'categoryList', 'chartName']
     },
     mode: 'readOnly',
