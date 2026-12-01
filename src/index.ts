@@ -664,7 +664,6 @@ export interface ChartDesignerFeatures {
     'venueType.simple'?: boolean
     'venueType.withSectionsAndFloors'?: boolean
     'venueType.withZones'?: boolean
-    'sectionZones'?: boolean
     areas?: boolean
     backgroundImage?: boolean
     booths?: boolean
@@ -686,6 +685,7 @@ export interface ChartDesignerFeatures {
     publishing?: boolean
     referenceChart?: boolean
     rows?: boolean
+    sectionZones?: boolean
     sections?: boolean
     shapes?: boolean
     tables?: boolean
