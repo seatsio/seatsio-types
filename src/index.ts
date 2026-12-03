@@ -1355,22 +1355,22 @@ export type EventManagerMode =
     | 'createOrder'
     | 'editOrder'
 
-export type SimplePricing = {
-    category: CategoryKey
+export type FlatPrice = {
     originalPrice?: number
     price: number
     fee?: number
+}
+
+export type SimplePricing = {
+    category: CategoryKey
     channels?: ChannelPricing[]
     priceModifiers?: SimplePriceModifierPricing[]
-}
+} & FlatPrice
 
 export type SimplePricingForObjects = {
     objects: string[]
-    originalPrice?: number
-    price: number
-    fee?: number
     channels?: ChannelPricing[]
-}
+} & FlatPrice
 
 export type MultiLevelPricing = {
     category: CategoryKey,
@@ -1385,10 +1385,7 @@ export type MultiLevelPricingForObjects = {
 
 export type SimplePricingForListing = {
     listing: string
-    originalPrice?: number
-    price: number
-    fee?: number
-}
+} & FlatPrice
 
 export type MultiLevelPricingForListing = {
     listing: string
@@ -1399,10 +1396,7 @@ export type ChannelPricing = (SimpleChannelPricing | MultiLevelChannelPricing)
 
 export type SimpleChannelPricing = {
     channel: string
-    originalPrice?: number
-    price: number
-    fee?: number
-}
+} & FlatPrice
 
 export type MultiLevelChannelPricing = {
     channel: string
@@ -1411,10 +1405,7 @@ export type MultiLevelChannelPricing = {
 
 export type SimplePriceModifierPricing = {
     priceModifier: PriceModifierKey
-    originalPrice?: number
-    price: number
-    fee?: number
-}
+} & FlatPrice
 
 export type MultiLevelPriceModifierPricing = {
     priceModifier: PriceModifierKey
