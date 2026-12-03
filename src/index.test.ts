@@ -35,7 +35,7 @@ const fullChartRendererConfig: Required<ChartRendererConfigOptions> = {
             ], priceModifiers: [
                 { priceModifier: 'aisle', ticketTypes: [
                     { ticketType: 'adult', price: 35 },
-                    { ticketType: 'child', price: 25, fee: 2 }
+                    { ticketType: 'child', price: 25 }
                 ]}
             ]},
         { category: 'C', price: 10, channels: [
@@ -48,7 +48,7 @@ const fullChartRendererConfig: Required<ChartRendererConfigOptions> = {
             ],
             priceModifiers: [
                 { priceModifier: 'gold', price: 20 },
-                { priceModifier: 'aisle', originalPrice: 15, price: 12, fee: 1 }
+                { priceModifier: 'aisle', originalPrice: 15, price: 12 }
             ]
         },
         { objects: ['A-1', 'A-2'], price: 10 },
@@ -689,9 +689,15 @@ const objectPricing: Required<Pricing> = {
     allFeesIncluded: true,
     priceFormatter: price => '$' + price,
     prices: [
-        { category: 'A', price: 10, originalPrice: 15, fee: 1 },
+        { category: 'A', price: 10, originalPrice: 15, fee: 1, priceModifiers: [
+            { priceModifier: 'aisle', price: 12, originalPrice: 15, fee: 1 }
+        ]},
         { category: 'B', ticketTypes: [
             { ticketType: 'adult', price: 30, label: 'Adults', fee: 2 },
+        ], priceModifiers: [
+            { priceModifier: 'gold', ticketTypes: [
+                { ticketType: 'adult', price: 40, fee: 3 }
+            ]}
         ]},
         { objects: ['A-1', 'A-2'], price: 10, fee: 1 },
         { objects: ['A-1', 'A-2'], ticketTypes: [
