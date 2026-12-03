@@ -1375,6 +1375,7 @@ export type SimplePricingForObjects = {
 export type MultiLevelPricing = {
     category: CategoryKey,
     ticketTypes: TicketType[]
+    channels?: ChannelPricing[]
     priceModifiers?: MultiLevelPriceModifierPricing[]
 }
 
