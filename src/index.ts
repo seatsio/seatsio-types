@@ -1412,20 +1412,14 @@ export type MultiLevelChannelPricing = {
 export type PriceModifierPricing = (SimplePriceModifierPricing | MultiLevelPriceModifierPricing)
 
 export type SimplePriceModifierPricing = {
-    /**
-     * The key of the price modifier, not its name.
-     */
-    priceModifier: string
+    priceModifier: PriceModifierKey
     originalPrice?: number
     price: number
     fee?: number
 }
 
 export type MultiLevelPriceModifierPricing = {
-    /**
-     * The key of the price modifier, not its name.
-     */
-    priceModifier: string
+    priceModifier: PriceModifierKey
     ticketTypes: TicketType[]
 }
 
@@ -1518,7 +1512,7 @@ export interface CategoryToJSON {
 }
 
 export interface PriceModifier {
-    key: string
+    key: PriceModifierKey
     name: string
     color: string
 }
@@ -1782,6 +1776,8 @@ export type SelectedAmount = {
 }
 
 export type CategoryKey = string | number
+
+export type PriceModifierKey = string
 
 export interface Dict<T> {
     [key: string]: T
