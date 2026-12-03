@@ -658,8 +658,6 @@ export interface ChartDesignerSafeModeConfigOptions extends BaseChartDesignerCon
 
 export interface ChartDesignerFeatures {
     '3D'?: boolean
-    '3D.billboards'?: boolean
-    '3D.walls'?: boolean
     'tables.bookAsAWhole'?: boolean
     'tables.generalAdmission'?: boolean
     'tables.variableOccupancy'?: boolean

@@ -525,7 +525,7 @@ const chartDesignerConfigNormalMode: Required<ChartDesignerConfigOptions> = {
     chartKey: 'myChartKey',
     language: 'en',
     features: {
-        disabled: ['areas', 'backgroundImage', 'playingFields', '3D.billboards', '3D.walls'],
+        disabled: ['areas', 'backgroundImage', 'playingFields'],
         readOnly: ['categoryKeys', 'categoryList', 'chartName']
     },
     mode: 'normal',
