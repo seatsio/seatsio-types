@@ -1361,9 +1361,6 @@ export type SimplePricing = {
     price: number
     fee?: number
     channels?: ChannelPricing[]
-    /**
-     * Prices for the places in this category that have one of these price modifiers. A price modifier's price wins over a channel's price.
-     */
     priceModifiers?: SimplePriceModifierPricing[]
 }
 
@@ -1378,9 +1375,6 @@ export type SimplePricingForObjects = {
 export type MultiLevelPricing = {
     category: CategoryKey,
     ticketTypes: TicketType[]
-    /**
-     * Prices for the places in this category that have one of these price modifiers. A price modifier's price wins over a channel's price.
-     */
     priceModifiers?: MultiLevelPriceModifierPricing[]
 }
 
