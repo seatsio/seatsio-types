@@ -924,7 +924,6 @@ export type EventAndChartManagerStringKey =
     | 'placesUnavailable'
     | 'pressToFocus'
     | 'pressToFocusWithinFloor'
-    | 'priceModifier'
     | 'priceModifierName'
     | 'priceModifierNameRequired'
     | 'priceModifierNameUnique'
