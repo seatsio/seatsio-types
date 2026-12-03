@@ -719,3 +719,16 @@ const priceModifiersOnlyOnCategories: Pricing = {
         { listing: 'vip', price: 100, priceModifiers: [{ priceModifier: 'aisle', price: 120 }] }
     ]
 }
+
+const legacyPricingWithoutPriceModifierFees: LegacyPricing = [
+    { category: 'A', price: 10, priceModifiers: [
+        // @ts-expect-error legacy pricing has no fees
+        { priceModifier: 'aisle', price: 12, fee: 1 }
+    ]},
+    { category: 'B', ticketTypes: [{ ticketType: 'adult', price: 30 }], priceModifiers: [
+        { priceModifier: 'gold', ticketTypes: [
+            // @ts-expect-error legacy pricing has no fees
+            { ticketType: 'adult', price: 40, fee: 1 }
+        ]}
+    ]}
+]

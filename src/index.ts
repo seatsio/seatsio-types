@@ -1433,10 +1433,13 @@ export type PricingForObjects = (SimplePricingForObjects | MultiLevelPricingForO
 export type PricingForListing = (SimplePricingForListing | MultiLevelPricingForListing)
 
 // Legacy types for backwards compatibility
-type LegacySimplePricing = Omit<SimplePricing, 'fee'>
-type LegacyMultiLevelPricing = Omit<MultiLevelPricing, 'ticketTypes'> & { ticketTypes: Omit<TicketType, 'fee'>[] }
+type LegacyTicketType = Omit<TicketType, 'fee'>
+type LegacySimplePriceModifierPricing = Omit<SimplePriceModifierPricing, 'fee'>
+type LegacyMultiLevelPriceModifierPricing = Omit<MultiLevelPriceModifierPricing, 'ticketTypes'> & { ticketTypes: LegacyTicketType[] }
+type LegacySimplePricing = Omit<SimplePricing, 'fee' | 'priceModifiers'> & { priceModifiers?: LegacySimplePriceModifierPricing[] }
+type LegacyMultiLevelPricing = Omit<MultiLevelPricing, 'ticketTypes' | 'priceModifiers'> & { ticketTypes: LegacyTicketType[], priceModifiers?: LegacyMultiLevelPriceModifierPricing[] }
 type LegacySimplePricingForObjects = Omit<SimplePricingForObjects, 'fee'>
-type LegacyMultiLevelPricingForObjects = Omit<MultiLevelPricingForObjects, 'ticketTypes'> & { ticketTypes: Omit<TicketType, 'fee'>[] }
+type LegacyMultiLevelPricingForObjects = Omit<MultiLevelPricingForObjects, 'ticketTypes'> & { ticketTypes: LegacyTicketType[] }
 type LegacyPricingForCategory = (LegacySimplePricing | LegacyMultiLevelPricing)
 type LegacyPricingForObjects = (LegacySimplePricingForObjects | LegacyMultiLevelPricingForObjects)
 export type LegacyPricing = (LegacyPricingForCategory | LegacyPricingForObjects)[]
