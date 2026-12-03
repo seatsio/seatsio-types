@@ -1369,6 +1369,7 @@ export type SimplePricing = {
 export type SimplePricingForObjects = {
     objects: string[]
     channels?: ChannelPricing[]
+    priceModifiers?: never
 } & FlatPrice
 
 export type MultiLevelPricing = {
@@ -1380,15 +1381,18 @@ export type MultiLevelPricing = {
 export type MultiLevelPricingForObjects = {
     objects: string[]
     ticketTypes: TicketType[]
+    priceModifiers?: never
 }
 
 export type SimplePricingForListing = {
     listing: string
+    priceModifiers?: never
 } & FlatPrice
 
 export type MultiLevelPricingForListing = {
     listing: string
     ticketTypes: TicketType[]
+    priceModifiers?: never
 }
 
 export type ChannelPricing = (SimpleChannelPricing | MultiLevelChannelPricing)

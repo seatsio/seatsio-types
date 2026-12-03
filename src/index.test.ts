@@ -710,3 +710,12 @@ const objectPricing: Required<Pricing> = {
     }],
     showSectionPricingOverlay: true
 }
+
+const priceModifiersOnlyOnCategories: Pricing = {
+    prices: [
+        // @ts-expect-error price modifier prices are only allowed on a category pricing entry
+        { objects: ['A-1'], price: 10, priceModifiers: [{ priceModifier: 'aisle', price: 12 }] },
+        // @ts-expect-error price modifier prices are only allowed on a category pricing entry
+        { listing: 'vip', price: 100, priceModifiers: [{ priceModifier: 'aisle', price: 120 }] }
+    ]
+}
