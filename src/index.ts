@@ -658,6 +658,8 @@ export interface ChartDesignerSafeModeConfigOptions extends BaseChartDesignerCon
 
 export interface ChartDesignerFeatures {
     '3D'?: boolean
+    '3D.billboards'?: boolean
+    '3D.walls'?: boolean
     'tables.bookAsAWhole'?: boolean
     'tables.generalAdmission'?: boolean
     'tables.variableOccupancy'?: boolean
@@ -814,6 +816,7 @@ export type EventAndChartManagerStringKey =
     | 'bookNumPlaces'
     | 'cannotBeMarkedAs'
     | 'cantManuallyEnableAndDisableSameSeat'
+    | 'categories'
     | 'change'
     | 'channelName'
     | 'channels'
@@ -833,14 +836,19 @@ export type EventAndChartManagerStringKey =
     | 'confirmBookSocialDistancingTitle'
     | 'confirmDeleteRuleset'
     | 'confirmLeaveChangesWillBeLost'
+    | 'confirmRemovePriceModifier'
     | 'confirmResetObjectCategories'
+    | 'confirmResetObjectPriceModifiers'
+    | 'confirmResetObjectPriceModifiersToSeason'
     | 'confirmResetTableBookingModes'
     | 'confirmUnassignAndRemoveChannel'
     | 'createChannel'
+    | 'createPriceModifier'
     | 'createRuleset'
     | 'defaultChannel'
     | 'defaultChannelHint'
     | 'delete'
+    | 'deletePriceModifier'
     | 'disable'
     | 'disabledByRules'
     | 'disableDiagonalSeatsInFrontAndBehind'
@@ -865,7 +873,9 @@ export type EventAndChartManagerStringKey =
     | 'free'
     | 'goBack'
     | 'manage'
+    | 'manageCategoriesView'
     | 'manageChannels'
+    | 'managePriceModifiers'
     | 'manuallyDisabled'
     | 'manuallyDisabledSeat'
     | 'manuallyDisabledSeats'
@@ -884,6 +894,8 @@ export type EventAndChartManagerStringKey =
     | 'noChannel'
     | 'noChannelsCreated'
     | 'noPlacesAvailable'
+    | 'noPriceModifier'
+    | 'noPriceModifiersCreated'
     | 'noSeasonChannelsCreated'
     | 'notForSale'
     | 'notForSaleInSeason'
@@ -914,6 +926,11 @@ export type EventAndChartManagerStringKey =
     | 'placesUnavailable'
     | 'pressToFocus'
     | 'pressToFocusWithinFloor'
+    | 'priceModifier'
+    | 'priceModifierName'
+    | 'priceModifierNameRequired'
+    | 'priceModifierNameUnique'
+    | 'priceModifiers'
     | 'release'
     | 'releaseNumPlaces'
     | 'reservedByToken'
@@ -923,6 +940,8 @@ export type EventAndChartManagerStringKey =
     | 'resetToDefaults_help_makeAllBookByTable'
     | 'resetToDefaults_help'
     | 'resetToDefaults'
+    | 'resetToDefaults_help_priceModifiers'
+    | 'resetToDefaults_help_seasonPriceModifiers'
     | 'ruleBasedSocialDistancingGroupLayout'
     | 'ruleBasedSocialDistancingGroupLayoutHint'
     | 'rulesetName'
@@ -937,6 +956,8 @@ export type EventAndChartManagerStringKey =
     | 'seasonBookedInEvents'
     | 'seasonCategoriesNotEditableNotice'
     | 'seasonChannelsNotEditableNotice'
+    | 'seasonPriceModifier'
+    | 'seasonPriceModifiersNotEditableNotice'
     | 'seasonTableBookingModeNotEditableNotice'
     | 'seasonUnavailableFromEventBookings'
     | 'seat_booked_table_unavailable'
@@ -1342,6 +1363,10 @@ export type SimplePricing = {
     price: number
     fee?: number
     channels?: ChannelPricing[]
+    /**
+     * Prices for the places in this category that have one of these price modifiers. A price modifier's price wins over a channel's price.
+     */
+    priceModifiers?: SimplePriceModifierPricing[]
 }
 
 export type SimplePricingForObjects = {
@@ -1355,6 +1380,10 @@ export type SimplePricingForObjects = {
 export type MultiLevelPricing = {
     category: CategoryKey,
     ticketTypes: TicketType[]
+    /**
+     * Prices for the places in this category that have one of these price modifiers. A price modifier's price wins over a channel's price.
+     */
+    priceModifiers?: MultiLevelPriceModifierPricing[]
 }
 
 export type MultiLevelPricingForObjects = {
@@ -1385,6 +1414,26 @@ export type SimpleChannelPricing = {
 
 export type MultiLevelChannelPricing = {
     channel: string
+    ticketTypes: TicketType[]
+}
+
+export type PriceModifierPricing = (SimplePriceModifierPricing | MultiLevelPriceModifierPricing)
+
+export type SimplePriceModifierPricing = {
+    /**
+     * The key of the price modifier, not its name.
+     */
+    priceModifier: string
+    originalPrice?: number
+    price: number
+    fee?: number
+}
+
+export type MultiLevelPriceModifierPricing = {
+    /**
+     * The key of the price modifier, not its name.
+     */
+    priceModifier: string
     ticketTypes: TicketType[]
 }
 
@@ -1476,6 +1525,12 @@ export interface CategoryToJSON {
     hasSelectableObjects?: boolean
 }
 
+export interface PriceModifier {
+    key: string
+    name: string
+    color: string
+}
+
 export interface PricingJson {
     price?: PriceType
     formattedPrice?: PriceType
@@ -1552,6 +1607,7 @@ export interface AbstractSelectableObject extends InteractiveObject, Readonly<Re
     readonly companionSeat: boolean | undefined
     readonly displayObjectType: string | undefined
     readonly category?: CategoryToJSON
+    readonly priceModifier?: PriceModifier
     readonly pricing: PricingJson
     readonly selectable?: boolean
 

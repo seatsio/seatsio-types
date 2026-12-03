@@ -32,6 +32,11 @@ const fullChartRendererConfig: Required<ChartRendererConfigOptions> = {
             { ticketType: 'senior', price: 25, label: 'Senior', description: '65+ – Requires ID' }
         ], channels: [
                 { channel: 'channel1', price: 30},
+            ], priceModifiers: [
+                { priceModifier: 'aisle', ticketTypes: [
+                    { ticketType: 'adult', price: 35 },
+                    { ticketType: 'child', price: 25, fee: 2 }
+                ]}
             ]},
         { category: 'C', price: 10, channels: [
                 { channel: 'channel1', price: 30},
@@ -40,6 +45,10 @@ const fullChartRendererConfig: Required<ChartRendererConfigOptions> = {
                     { ticketType: 'adult', price: 60 },
                     { ticketType: 'child', price: 70, label: 'Children' }
                 ]}
+            ],
+            priceModifiers: [
+                { priceModifier: 'gold', price: 20 },
+                { priceModifier: 'aisle', originalPrice: 15, price: 12, fee: 1 }
             ]
         },
         { objects: ['A-1', 'A-2'], price: 10 },
@@ -516,7 +525,7 @@ const chartDesignerConfigNormalMode: Required<ChartDesignerConfigOptions> = {
     chartKey: 'myChartKey',
     language: 'en',
     features: {
-        disabled: ['areas', 'backgroundImage', 'playingFields'],
+        disabled: ['areas', 'backgroundImage', 'playingFields', '3D.billboards', '3D.walls'],
         readOnly: ['categoryKeys', 'categoryList', 'chartName']
     },
     mode: 'normal',
@@ -633,6 +642,9 @@ seatingChart.listSelectedObjects().then(objects => {
         obj.accessible
         obj.wheelchairSpaceType
         obj.category
+        obj.priceModifier?.key
+        obj.priceModifier?.name
+        obj.priceModifier?.color
         obj.companionSeat
         obj.semiAmbulatorySeat
         obj.liftUpArmrests
