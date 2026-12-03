@@ -1409,8 +1409,6 @@ export type MultiLevelChannelPricing = {
     ticketTypes: TicketType[]
 }
 
-export type PriceModifierPricing = (SimplePriceModifierPricing | MultiLevelPriceModifierPricing)
-
 export type SimplePriceModifierPricing = {
     priceModifier: PriceModifierKey
     originalPrice?: number
