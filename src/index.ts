@@ -1418,15 +1418,12 @@ export type MultiLevelPriceModifierPricing = {
 
 export type TicketType = {
     ticketType: string
-    originalPrice?: number
-    price: number
-    fee?: number
     label?: string,
     description?: string
     primary?: boolean
     unavailable?: boolean
     unavailableReason?: 'unavailable' | 'soldOut' | (string & {})
-}
+} & FlatPrice
 
 export type PricingForCategory = (SimplePricing | MultiLevelPricing)
 export type PricingForObjects = (SimplePricingForObjects | MultiLevelPricingForObjects)
