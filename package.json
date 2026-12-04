@@ -21,7 +21,7 @@
     "scripts": {
         "build": "yarn clean && tsc",
         "clean": "rm -rf ./dist/",
-        "test": "yarn tsc --noEmit src/index.test.ts",
+        "test": "yarn tsc --noEmit --strict src/index.test.ts",
         "test:watch": "tsc --watch src/index.test.ts"
     }
 }

@@ -1451,80 +1451,90 @@ export type EventManagerMode =
     | 'createOrder'
     | 'editOrder'
 
-export type SimplePricing = {
-    category: CategoryKey
+export type FlatPrice = {
     originalPrice?: number
     price: number
     fee?: number
-    channels?: ChannelPricing[]
 }
+
+export type SimplePricing = {
+    category: CategoryKey
+    channels?: ChannelPricing[]
+    priceModifiers?: SimplePriceModifierPricing[]
+} & FlatPrice
 
 export type SimplePricingForObjects = {
     objects: string[]
-    originalPrice?: number
-    price: number
-    fee?: number
     channels?: ChannelPricing[]
-}
+    priceModifiers?: never
+} & FlatPrice
 
 export type MultiLevelPricing = {
     category: CategoryKey,
     ticketTypes: TicketType[]
+    channels?: ChannelPricing[]
+    priceModifiers?: MultiLevelPriceModifierPricing[]
 }
 
 export type MultiLevelPricingForObjects = {
     objects: string[]
     ticketTypes: TicketType[]
+    priceModifiers?: never
 }
 
 export type SimplePricingForListing = {
     listing: string
-    originalPrice?: number
-    price: number
-    fee?: number
-}
+    priceModifiers?: never
+} & FlatPrice
 
 export type MultiLevelPricingForListing = {
     listing: string
     ticketTypes: TicketType[]
+    priceModifiers?: never
 }
 
 export type ChannelPricing = (SimpleChannelPricing | MultiLevelChannelPricing)
 
 export type SimpleChannelPricing = {
     channel: string
-    originalPrice?: number
-    price: number
-    fee?: number
-}
+} & FlatPrice
 
 export type MultiLevelChannelPricing = {
     channel: string
     ticketTypes: TicketType[]
 }
 
+export type SimplePriceModifierPricing = {
+    priceModifier: PriceModifierKey
+} & FlatPrice
+
+export type MultiLevelPriceModifierPricing = {
+    priceModifier: PriceModifierKey
+    ticketTypes: TicketType[]
+}
+
 
 export type TicketType = {
     ticketType: string
-    originalPrice?: number
-    price: number
-    fee?: number
     label?: string,
     description?: string
     primary?: boolean
     unavailable?: boolean
     unavailableReason?: 'unavailable' | 'soldOut' | (string & {})
-}
+} & FlatPrice
 
 export type PricingForCategory = (SimplePricing | MultiLevelPricing)
 export type PricingForObjects = (SimplePricingForObjects | MultiLevelPricingForObjects)
 export type PricingForListing = (SimplePricingForListing | MultiLevelPricingForListing)
 
 // Legacy types for backwards compatibility
-type LegacySimplePricing = Omit<SimplePricing, 'fee'>
-type LegacyMultiLevelPricing = Omit<MultiLevelPricing, 'ticketTypes'> & { ticketTypes: Omit<TicketType, 'fee'>[] }
+type LegacyTicketType = Omit<TicketType, 'fee'>
+type LegacySimplePriceModifierPricing = Omit<SimplePriceModifierPricing, 'fee'>
+type LegacyMultiLevelPriceModifierPricing = Omit<MultiLevelPriceModifierPricing, 'ticketTypes'> & { ticketTypes: LegacyTicketType[] }
+type LegacySimplePricing = Omit<SimplePricing, 'fee' | 'priceModifiers'> & { priceModifiers?: LegacySimplePriceModifierPricing[] }
+type LegacyMultiLevelPricing = Omit<MultiLevelPricing, 'ticketTypes' | 'priceModifiers'> & { ticketTypes: LegacyTicketType[], priceModifiers?: LegacyMultiLevelPriceModifierPricing[] }
 type LegacySimplePricingForObjects = Omit<SimplePricingForObjects, 'fee'>
-type LegacyMultiLevelPricingForObjects = Omit<MultiLevelPricingForObjects, 'ticketTypes'> & { ticketTypes: Omit<TicketType, 'fee'>[] }
+type LegacyMultiLevelPricingForObjects = Omit<MultiLevelPricingForObjects, 'ticketTypes'> & { ticketTypes: LegacyTicketType[] }
 type LegacyPricingForCategory = (LegacySimplePricing | LegacyMultiLevelPricing)
 type LegacyPricingForObjects = (LegacySimplePricingForObjects | LegacyMultiLevelPricingForObjects)
 export type LegacyPricing = (LegacyPricingForCategory | LegacyPricingForObjects)[]
@@ -1589,6 +1599,12 @@ export interface CategoryToJSON {
     pricing: PricingJson | null
     isFiltered: boolean
     hasSelectableObjects?: boolean
+}
+
+export interface PriceModifier {
+    key: PriceModifierKey
+    name: string
+    color: string
 }
 
 export interface PricingJson {
@@ -1667,6 +1683,7 @@ export interface AbstractSelectableObject extends InteractiveObject, Readonly<Re
     readonly companionSeat: boolean | undefined
     readonly displayObjectType: string | undefined
     readonly category?: CategoryToJSON
+    readonly priceModifier?: PriceModifier
     readonly pricing: PricingJson
     readonly selectable?: boolean
 
@@ -1849,6 +1866,8 @@ export type SelectedAmount = {
 }
 
 export type CategoryKey = string | number
+
+export type PriceModifierKey = string
 
 export interface Dict<T> {
     [key: string]: T

@@ -32,6 +32,11 @@ const fullChartRendererConfig: Required<ChartRendererConfigOptions> = {
             { ticketType: 'senior', price: 25, label: 'Senior', description: '65+ – Requires ID' }
         ], channels: [
                 { channel: 'channel1', price: 30},
+            ], priceModifiers: [
+                { priceModifier: 'aisle', ticketTypes: [
+                    { ticketType: 'adult', price: 35 },
+                    { ticketType: 'child', price: 25 }
+                ]}
             ]},
         { category: 'C', price: 10, channels: [
                 { channel: 'channel1', price: 30},
@@ -40,6 +45,10 @@ const fullChartRendererConfig: Required<ChartRendererConfigOptions> = {
                     { ticketType: 'adult', price: 60 },
                     { ticketType: 'child', price: 70, label: 'Children' }
                 ]}
+            ],
+            priceModifiers: [
+                { priceModifier: 'gold', price: 20 },
+                { priceModifier: 'aisle', originalPrice: 15, price: 12 }
             ]
         },
         { objects: ['A-1', 'A-2'], price: 10 },
@@ -633,6 +642,9 @@ seatingChart.listSelectedObjects().then(objects => {
         obj.accessible
         obj.wheelchairSpaceType
         obj.category
+        obj.priceModifier?.key
+        obj.priceModifier?.name
+        obj.priceModifier?.color
         obj.companionSeat
         obj.semiAmbulatorySeat
         obj.liftUpArmrests
@@ -677,9 +689,15 @@ const objectPricing: Required<Pricing> = {
     allFeesIncluded: true,
     priceFormatter: price => '$' + price,
     prices: [
-        { category: 'A', price: 10, originalPrice: 15, fee: 1 },
+        { category: 'A', price: 10, originalPrice: 15, fee: 1, priceModifiers: [
+            { priceModifier: 'aisle', price: 12, originalPrice: 15, fee: 1 }
+        ]},
         { category: 'B', ticketTypes: [
             { ticketType: 'adult', price: 30, label: 'Adults', fee: 2 },
+        ], priceModifiers: [
+            { priceModifier: 'gold', ticketTypes: [
+                { ticketType: 'adult', price: 40, fee: 3 }
+            ]}
         ]},
         { objects: ['A-1', 'A-2'], price: 10, fee: 1 },
         { objects: ['A-1', 'A-2'], ticketTypes: [
@@ -692,3 +710,29 @@ const objectPricing: Required<Pricing> = {
     }],
     showSectionPricingOverlay: true
 }
+
+const priceModifiersOnlyOnCategories: Pricing = {
+    prices: [
+        // @ts-expect-error price modifier prices are only allowed on a category pricing entry
+        { objects: ['A-1'], price: 10, priceModifiers: [{ priceModifier: 'aisle', price: 12 }] },
+        // @ts-expect-error price modifier prices are only allowed on a category pricing entry
+        { listing: 'vip', price: 100, priceModifiers: [{ priceModifier: 'aisle', price: 120 }] },
+        // @ts-expect-error price modifier prices are only allowed on a category pricing entry
+        { objects: ['A-1'], ticketTypes: [{ ticketType: 'adult', price: 10 }], priceModifiers: [{ priceModifier: 'aisle', ticketTypes: [{ ticketType: 'adult', price: 12 }] }] },
+        // @ts-expect-error price modifier prices are only allowed on a category pricing entry
+        { listing: 'vip', ticketTypes: [{ ticketType: 'adult', price: 100 }], priceModifiers: [{ priceModifier: 'aisle', ticketTypes: [{ ticketType: 'adult', price: 120 }] }] }
+    ]
+}
+
+const legacyPricingWithoutPriceModifierFees: LegacyPricing = [
+    { category: 'A', price: 10, priceModifiers: [
+        // @ts-expect-error legacy pricing has no fees
+        { priceModifier: 'aisle', price: 12, fee: 1 }
+    ]},
+    { category: 'B', ticketTypes: [{ ticketType: 'adult', price: 30 }], priceModifiers: [
+        { priceModifier: 'gold', ticketTypes: [
+            // @ts-expect-error legacy pricing has no fees
+            { ticketType: 'adult', price: 40, fee: 1 }
+        ]}
+    ]}
+]
