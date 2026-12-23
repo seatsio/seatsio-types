@@ -323,7 +323,8 @@ const fullEventManagerConfig: Required<EventManagerConfigOptions> = {
     viewSettings: {
         showRowLabels: true,
         showSeatLabels: true,
-        useChannelColors: true
+        useChannelColors: true,
+        showPopoverOnHover: false
     },
     popoverInfo: object => object.label || '',
     showFullScreenButton: true,

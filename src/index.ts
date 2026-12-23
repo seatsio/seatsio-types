@@ -476,6 +476,11 @@ export interface BaseEventManagerConfigOptions extends CommonConfigOptions, Extr
          * @default false
          */
         useChannelColors?: boolean
+        /**
+         * Show the popover when hovering over an object. Has no effect on touch devices.
+         * @default true
+         */
+        showPopoverOnHover?: boolean
     }
 }
 
@@ -1053,6 +1058,7 @@ export type EventAndChartManagerStringKey =
     | 'selectWholeRow'
     | 'semiAmbulatorySeat'
     | 'serverFailCheckInternet'
+    | 'showPopoverOnHover'
     | 'showRowLabels'
     | 'showSeatLabels'
     | 'signLanguageInterpretation'
